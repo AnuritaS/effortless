@@ -97,6 +97,11 @@ rows.push([day?+day+(past?4e12:0):9e12,'<div class="line"><div><small>'+[cats[g]
 document.querySelector('#count').textContent=rows.length?rows.length+' entries • upcoming dates first':'No entries match. Try another name or programme.'
 document.querySelector('#rows').innerHTML=rows.sort((a,b)=>a[0]-b[0]).map(r=>r[1]).join('')
 }
+main.addEventListener('load', ({target}) => {
+  if (target.matches('.speaking .gallery img')) {
+    target.parentElement.classList.toggle('portrait', target.naturalHeight > target.naturalWidth)
+  }
+}, true)
 function render(){let k=location.hash.slice(1)||'home'
 const target=k==='testimonials'
 if(!(target&&document.querySelector('#testimonials'))){
