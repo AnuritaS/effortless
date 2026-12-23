@@ -27,6 +27,11 @@ if (assets.video) {
     '-preset','veryfast','-crf','21','-threads','3','-c:a','aac','-b:a','128k',
     '-movflags','+faststart','dist/'+assets.video
   ],{stdio:'inherit'})
+  assets.poster='images/about-us/introduction.jpg'
+  execFileSync(ffmpeg.path, [
+    '-hide_banner','-loglevel','error','-ss','1','-i','dist/'+assets.video,
+    '-frames:v','1','-q:v','2','dist/'+assets.poster
+  ],{stdio:'inherit'})
   rmSync(input)
 }
 const js=readFileSync('site.js','utf8')
