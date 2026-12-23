@@ -5,12 +5,16 @@ header{position:sticky;top:0;z-index:100;background:#fffefa;box-shadow:0 1px 0 #
 html{scroll-padding-top:104px}
 .uploaded img,.uploaded video{display:block;width:100%;height:auto;object-fit:contain}
 .gallery{align-items:start}
-.gallery div.uploaded{width:100%;aspect-ratio:auto;background:transparent}
-.speaking .gallery{display:block;columns:2;column-gap:16px}
+.speaking .gallery div.uploaded{width:100%;aspect-ratio:auto;background:transparent}
+.bio+.gallery div,.story .gallery div{grid-column:auto;aspect-ratio:2/1}
+.bio+.gallery img,.story .gallery img{position:absolute;inset:0;height:100%;object-fit:cover}
+@media(max-width:760px){.story .gallery div{aspect-ratio:1}}
+@media(max-width:660px){.bio+.gallery div{aspect-ratio:1}}
+.speaking .gallery{display:block;columns:4;column-gap:16px}
 .speaking .gallery>div{break-inside:avoid;margin-bottom:16px}
-.vid.uploaded{width:min(100%,340px,42vh);aspect-ratio:auto;margin-inline:auto}
+.vid.uploaded{width:min(50%,170px,21vh);aspect-ratio:auto;margin-inline:auto}
 .vid.uploaded video{aspect-ratio:auto 9/16}
-@media(max-width:660px){.speaking .gallery{columns:1}main .bio+.gallery,main .story .gallery{grid-template-columns:1fr}}
+@media(max-width:660px){.speaking .gallery{columns:2}}
 .gallery div.uploaded,.vid.uploaded{position:relative;overflow:hidden;border:0}
 .uploaded video{object-fit:contain;background:#142e36}
 .story .vid{max-width:760px;margin-top:2rem}
